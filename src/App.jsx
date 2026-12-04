@@ -1,10 +1,15 @@
 import './App.css'
+import Navbar from './components/Navbar'
 
 function App() {
   return (
     <div className="app">
-      <h1>Talabat</h1>
-      <p>Food ordering and delivery platform</p>
+      <Navbar />
+
+      <main className="page-container">
+        <h1 className="page-title">Welcome to Talabat</h1>
+        <p>Food ordering and delivery platform</p>
+      </main>
     </div>
   )
 }
