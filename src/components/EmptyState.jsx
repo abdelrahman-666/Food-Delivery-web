@@ -1,28 +1,6 @@
 import React from "react";
 import "../components/EmptyState.css";
 
-/**
- * Reusable "nothing to show" message.
- *
- * Props
- * - title       Main heading (default: "Nothing here yet").
- * - message     Supporting text under the heading (optional).
- * - icon        Any React node: an emoji, an <svg>, an icon component (optional).
- * - actionText  Button label (optional).
- * - onAction    Function called when the button is clicked (optional).
- * - className   Extra classes for spacing, e.g. "my-5" (optional).
- *
- * The button only appears when BOTH actionText and onAction are provided.
- *
- * Example:
- *   <EmptyState
- *     icon="🍽️"
- *     title="No restaurants found"
- *     message="Try a different search or clear your filters."
- *     actionText="Clear filters"
- *     onAction={handleClearFilters}
- *   />
- */
 function EmptyState({
     title = "Nothing here yet",
     message,
