@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom'
 import logo from '../assets/Logo.png'
+import '../components/Navbar.css'
 
 function Navbar() {
     return (
