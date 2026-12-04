@@ -28,8 +28,7 @@
     --tb-pg-radius: 0.5rem;
 }
 
-/* ---------- Layout ---------- */
-
+/* Layout */
 .tb-pagination__list {
     display: flex;
     flex-wrap: wrap;
@@ -58,8 +57,7 @@
     margin: 0;
 }
 
-/* ---------- Buttons ---------- */
-
+/* Buttons */
 .tb-pagination__link {
     appearance: none;
     display: inline-flex;
@@ -112,8 +110,7 @@
     flex: none;
 }
 
-/* ---------- Active page ---------- */
-
+/* Active page */
 .tb-pagination .tb-pagination__item--active .tb-pagination__link,
 .tb-pagination .tb-pagination__item--active .tb-pagination__link:hover:not(:disabled) {
     background-color: var(--tb-pg-accent);
@@ -121,14 +118,12 @@
     border-color: var(--tb-pg-accent);
     color: #ffffff;
     font-weight: 700;
-    /* White ring keeps it visible even on an orange or tinted background */
     box-shadow: 0 0 0 2px #ffffff, 0 4px 12px rgba(0, 0, 0, 0.18);
     transform: none;
     cursor: default;
 }
 
-/* ---------- Disabled (Previous / Next at the ends) ---------- */
-
+/* Disabled (Previous / Next at the end) */
 .tb-pagination__link:disabled {
     background: var(--tb-pg-disabled-bg);
     border-color: var(--tb-pg-border);
@@ -137,8 +132,7 @@
     cursor: not-allowed;
 }
 
-/* ---------- Ellipsis and mobile summary ---------- */
-
+/* Ellipsis and mobile summary */
 .tb-pagination__ellipsis {
     display: inline-flex;
     align-items: center;
@@ -159,8 +153,7 @@
     white-space: nowrap;
 }
 
-/* ---------- Mobile: [<] [3] of 10 [>] ---------- */
-
+/* Mobile: [<] [3] of 10 [>] */
 @media (max-width: 575.98px) {
     .tb-pagination__item:not(.tb-pagination__item--active):not(.tb-pagination__item--nav):not(.tb-pagination__item--summary) {
         display: none;
@@ -187,8 +180,7 @@
     }
 }
 
-/* ---------- Reduced motion ---------- */
-
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
     .tb-pagination__link {
         transition: none;

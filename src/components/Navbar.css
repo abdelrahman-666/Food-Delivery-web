@@ -27,7 +27,7 @@
     display: block;
 }
 
-/* ----- Main links ----- */
+/* Main links */
 .talabat-main-links {
     display: flex;
     align-items: center;
@@ -66,7 +66,7 @@
     background-color: #fff;
 }
 
-/* ----- Auth area ----- */
+/* Auth area */
 .talabat-auth-links {
     display: flex;
     align-items: center;
@@ -110,7 +110,7 @@
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
 }
 
-/* ----- Keyboard focus ----- */
+/* Keyboard focus */
 .talabat-navbar a:focus-visible,
 .talabat-navbar .navbar-toggler:focus-visible {
     outline: 3px solid rgba(255, 255, 255, 0.85);
@@ -118,7 +118,7 @@
     box-shadow: none;
 }
 
-/* ----- Mobile toggler ----- */
+/* Mobile toggler */
 .talabat-navbar .navbar-toggler {
     border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 8px;
@@ -129,7 +129,7 @@
     filter: brightness(0) invert(1);
 }
 
-/* ----- Mobile layout ----- */
+/* Mobile layout */
 @media (max-width: 991px) {
     .talabat-navbar {
         min-height: 72px;

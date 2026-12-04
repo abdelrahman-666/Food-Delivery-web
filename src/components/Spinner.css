@@ -23,7 +23,7 @@
     overflow: visible;
 }
 
-/* ---------- Illustration ---------- */
+/* Illustration */
 .tb-spinner__shadow {
     fill: #1f1f1f;
     opacity: 0.08;
@@ -239,7 +239,7 @@
     }
 }
 
-/* ---------- Message ---------- */
+/* Message */
 .tb-spinner__message {
     margin: 0;
     color: var(--talabat-muted);
@@ -274,7 +274,7 @@
     border: 0;
 }
 
-/* ---------- Reduced motion: static, fully plated, no animation ---------- */
+/* Reduced motion: static, fully plated, no animation */
 @media (prefers-reduced-motion: reduce) {
 
     .tb-spinner__plate-group,

@@ -132,7 +132,7 @@ function Pagination({
                     );
                 })}
 
-                {/* Shown only on small screens, where the other page numbers are hidden */}
+                {}
                 <li
                     className="tb-pagination__item tb-pagination__item--summary"
                     aria-hidden="true"
