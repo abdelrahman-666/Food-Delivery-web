@@ -1,10 +1,24 @@
 import './App.css'
+import Navbar from './components/Navbar'
+import AppRoutes from './routes/AppRoutes'
+import { ToastContainer } from 'react-toastify'
 
 function App() {
   return (
     <div className="app">
-      <h1>Talabat</h1>
-      <p>Food ordering and delivery platform</p>
+      <Navbar />
+
+      <AppRoutes />
+
+      <ToastContainer
+        position="bottom-right"
+        autoClose={3000}
+        newestOnTop
+        closeOnClick
+        pauseOnHover
+        draggable
+        theme="light"
+      />
     </div>
   )
 }
