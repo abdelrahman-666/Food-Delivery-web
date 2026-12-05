@@ -1,4 +1,3 @@
-import React from "react";
 import "../components/StatusBadge.css";
 
 const STATUS_CONFIG = {

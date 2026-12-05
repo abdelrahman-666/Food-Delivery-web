@@ -1,4 +1,3 @@
-import React from "react";
 import "../components/Pagination.css";
 
 const ALIGNMENTS = ["start", "center", "end"];

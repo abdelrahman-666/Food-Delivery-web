@@ -1,4 +1,3 @@
-import React from "react";
 import "../components/Spinner.css";
 
 const SIZES = { sm: 120, md: 180, lg: 240 };
