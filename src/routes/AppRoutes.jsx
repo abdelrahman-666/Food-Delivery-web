@@ -5,6 +5,8 @@ function AppRoutes() {
     return (
         <Routes>
             <Route path="/" element={<HomePage />} />
+
+            {/* Feature routes will be added here */}
         </Routes>
     )
 }

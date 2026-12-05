@@ -18,21 +18,28 @@ export const showWarning = (message) => {
 
 // Handles validation errors returned by ASP.NET Core
 export const showValidationErrors = (error) => {
-    const errors = error?.response?.data?.errors
+    const data = error?.response?.data
 
-    if (errors && typeof errors === 'object') {
-        Object.values(errors).flat().forEach((message) => {
-            showError(message)
-        })
+    if (data?.detail) {
+        showError(data.detail)
         return
     }
 
-    const message =
-        error?.response?.data?.detail ||
-        error?.response?.data?.title ||
-        error?.response?.data?.message ||
+    const errors = data?.errors
+
+    if (errors && typeof errors === 'object') {
+        const messages = Object.values(errors).flat()
+
+        if (messages.length > 0) {
+            messages.forEach((message) => showError(message))
+            return
+        }
+    }
+
+    showError(
+        data?.title ||
+        data?.message ||
         error?.message ||
         'Something went wrong. Please try again.'
-
-    showError(message)
+    )
 }
