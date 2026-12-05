@@ -1,5 +1,6 @@
 import './App.css'
 import Navbar from './components/Navbar'
+import AppRoutes from './routes/AppRoutes'
 import { ToastContainer } from 'react-toastify'
 
 function App() {
@@ -7,10 +8,7 @@ function App() {
     <div className="app">
       <Navbar />
 
-      <main className="page-container">
-        <h1 className="page-title">Welcome to Talabat</h1>
-        <p>Food ordering and delivery platform</p>
-      </main>
+      <AppRoutes />
 
       <ToastContainer
         position="bottom-right"

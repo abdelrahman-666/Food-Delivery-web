@@ -33,3 +33,56 @@
     font-size: 1.4rem;
   }
 }
+
+
+.home-hero {
+  padding: 100px 40px;
+  text-align: center;
+  background-color: var(--talabat-light);
+  border-radius: 16px;
+  margin-top: 40px;
+}
+
+.home-subtitle {
+  color: var(--talabat-orange);
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.home-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--talabat-text);
+  margin-bottom: 20px;
+}
+
+.home-description {
+  color: var(--talabat-muted);
+  font-size: 1.1rem;
+  max-width: 550px;
+  margin: 0 auto 28px;
+}
+
+.home-button {
+  background-color: var(--talabat-orange);
+  color: white;
+  padding: 12px 28px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.home-button:hover {
+  background-color: var(--talabat-orange-dark);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    padding: 65px 20px;
+  }
+
+  .home-title {
+    font-size: 2rem;
+  }
+}
