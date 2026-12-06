@@ -12,11 +12,10 @@ function Spinner({
     const width = typeof size === "number" ? size : SIZES[size] || SIZES.md;
     const classes = [
         "tb-spinner",
+        `tb-spinner--${size}`,
         fullscreen ? "tb-spinner--fullscreen" : "",
         className,
-    ]
-        .filter(Boolean)
-        .join(" ");
+    ].filter(Boolean).join(" ");
 
     return (
         <div

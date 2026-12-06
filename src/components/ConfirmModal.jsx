@@ -1,44 +1,153 @@
+import { useEffect, useId, useRef } from "react";
+import "./ConfirmModal.css";
 
-import { toast } from 'react-toastify';
+function ConfirmModal({
+    show,
+    title,
+    message,
+    onConfirm,
+    onCancel,
+    confirmText = "Confirm",
+    cancelText = "Cancel",
+    variant = "danger",
+}) {
+    const dialogRef = useRef(null);
+    const cancelButtonRef = useRef(null);
 
-export const notifySuccess = (message) => {
-    toast.success(message, {
-        toastId: message,
-    });
-};
+    // Unique ids so screen readers can read the title and message
+    const uniqueId = useId();
+    const titleId = `${uniqueId}-title`;
+    const messageId = `${uniqueId}-message`;
 
-export const notifyError = (error) => {
-    const message =
-        typeof error === "string"
-            ? error
-            : error?.response?.data?.detail ||
-            Object.values(error?.response?.data?.errors || {}).flat().join(" ") ||
-            error?.response?.data?.title ||
-            error?.message ||
-            "Something went wrong";
+    // Only "primary" or "danger" are allowed; anything else becomes "danger"
+    const safeVariant = variant === "primary" ? "primary" : "danger";
 
-    toast.error(message, {
-        toastId: message,
-    });
-};
+    const handleCancel = () => {
+        if (onCancel) onCancel();
+    };
 
-// Keep old function names for backward compatibility
-export const showSuccess = notifySuccess;
-export const showError = notifyError;
+    const handleConfirm = () => {
+        if (onConfirm) onConfirm();
+    };
 
-export const showInfo = (message) => {
-    toast.info(message);
-};
+    // When the modal opens: lock page scrolling, move focus into the modal,
+    // and give focus back to the previous element when it closes.
+    useEffect(() => {
+        if (!show) return undefined;
 
-export const showWarning = (message) => {
-    toast.warning(message);
-};
+        const previouslyFocused = document.activeElement;
+        document.body.classList.add("confirm-modal-open");
 
-// Handles validation errors returned by ASP.NET Core
-export const showValidationErrors = (errors) => {
-    const message = Object.values(errors || {}).flat().join(" ");
+        // Focus Cancel first so a quick Enter press never confirms by accident
+        if (cancelButtonRef.current) cancelButtonRef.current.focus();
 
-    if (message) {
-        notifyError(message);
-    }
-};
+        return () => {
+            document.body.classList.remove("confirm-modal-open");
+            if (previouslyFocused && previouslyFocused.focus) {
+                previouslyFocused.focus();
+            }
+        };
+    }, [show]);
+
+    // Keyboard: Escape closes the modal, Tab stays inside the modal
+    useEffect(() => {
+        if (!show) return undefined;
+
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") {
+                onCancel?.();
+                return;
+            }
+
+            if (event.key !== "Tab" || !dialogRef.current) return;
+
+            const buttons = dialogRef.current.querySelectorAll("button:not([disabled])");
+            const firstButton = buttons[0];
+            const lastButton = buttons[buttons.length - 1];
+
+            if (event.shiftKey && document.activeElement === firstButton) {
+                event.preventDefault();
+                lastButton.focus();
+            } else if (!event.shiftKey && document.activeElement === lastButton) {
+                event.preventDefault();
+                firstButton.focus();
+            }
+        };
+
+        document.addEventListener("keydown", handleKeyDown);
+        return () => document.removeEventListener("keydown", handleKeyDown);
+    }, [show, onCancel]);
+
+    // Render nothing when the modal is hidden
+    if (!show) return null;
+
+    return (
+        // Clicking the dark backdrop closes the modal
+        <div className="confirm-modal__backdrop" onClick={handleCancel}>
+            <div
+                ref={dialogRef}
+                className="confirm-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby={titleId}
+                aria-describedby={messageId}
+                // Clicks inside the modal must not reach the backdrop
+                onClick={(event) => event.stopPropagation()}
+            >
+                <div className="confirm-modal__header">
+                    <h2 id={titleId} className="confirm-modal__title">
+                        {title}
+                    </h2>
+
+                    <button
+                        type="button"
+                        className="confirm-modal__close"
+                        onClick={handleCancel}
+                        aria-label="Close dialog"
+                    >
+                        <svg
+                            viewBox="0 0 16 16"
+                            width="16"
+                            height="16"
+                            aria-hidden="true"
+                            focusable="false"
+                        >
+                            <path
+                                d="M3 3l10 10M13 3L3 13"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                            />
+                        </svg>
+                    </button>
+                </div>
+
+                <p id={messageId} className="confirm-modal__message">
+                    {message}
+                </p>
+
+                <div className="confirm-modal__footer">
+                    <button
+                        ref={cancelButtonRef}
+                        type="button"
+                        className="btn confirm-modal__button confirm-modal__button--cancel"
+                        onClick={handleCancel}
+                    >
+                        {cancelText}
+                    </button>
+
+                    <button
+                        type="button"
+                        className={`btn confirm-modal__button confirm-modal__button--${safeVariant}`}
+                        onClick={handleConfirm}
+                    >
+                        {confirmText}
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export default ConfirmModal;
