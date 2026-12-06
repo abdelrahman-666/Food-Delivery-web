@@ -1,4 +1,4 @@
-import "../components/Spinner.css";
+import "./Spinner.css";
 
 const SIZES = { sm: 120, md: 180, lg: 240 };
 const DEFAULT_MESSAGE = "Preparing something delicious...";
@@ -23,7 +23,6 @@ function Spinner({
             className={classes}
             role="status"
             aria-live="polite"
-            style={{ "--tb-spinner-size": `${width}px` }}
         >
             <svg
                 className="tb-spinner__art"

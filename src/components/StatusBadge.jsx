@@ -1,4 +1,4 @@
-import "../components/StatusBadge.css";
+import "./StatusBadge.css";
 
 const STATUS_CONFIG = {
     // Order statuses

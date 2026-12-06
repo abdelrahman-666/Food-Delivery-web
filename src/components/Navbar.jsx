@@ -1,8 +1,11 @@
 import { Link, NavLink } from 'react-router-dom'
 import logo from '../assets/Logo.png'
-import '../components/Navbar.css'
+import './Navbar.css'
+import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
+    const { user, role, isAuthenticated, logout } = useAuth();
+
     return (
         <nav className="navbar navbar-expand-lg talabat-navbar">
             <div className="container talabat-nav-container">
@@ -45,8 +48,8 @@ function Navbar() {
                             Login
                         </Link>
 
-                        <Link to="/signup" className="signup-button">
-                            Sign Up
+                        <Link to="/register" className="register-button">
+                            Register
                         </Link>
                     </div>
 

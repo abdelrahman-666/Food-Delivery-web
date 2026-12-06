@@ -1,4 +1,4 @@
-import "../components/EmptyState.css";
+import "./EmptyState.css";
 
 function EmptyState({
     title = "Nothing here yet",

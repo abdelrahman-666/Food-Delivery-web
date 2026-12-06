@@ -89,7 +89,7 @@
 }
 
 /* Primary call to action: solid white button */
-.signup-button {
+.register-button {
     background-color: #fff;
     color: var(--talabat-orange);
     border: 2px solid #fff;
@@ -103,7 +103,7 @@
         background-color 0.2s ease, color 0.2s ease;
 }
 
-.signup-button:hover {
+.register-button:hover {
     background-color: transparent;
     color: #fff;
     transform: translateY(-1px);

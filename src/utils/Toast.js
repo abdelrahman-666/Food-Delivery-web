@@ -1,12 +1,23 @@
 import { toast } from 'react-toastify'
 
-export const showSuccess = (message) => {
-    toast.success(message)
-}
+export const notifySuccess = (message) => {
+    toast.success(message, {
+        toastId: message,
+    });
+};
 
-export const showError = (message) => {
-    toast.error(message)
-}
+export const notifyError = (error) => {
+    const message =
+        error?.response?.data?.detail ||
+        Object.values(error?.response?.data?.errors || {}).flat().join(" ") ||
+        error?.response?.data?.title ||
+        error?.message ||
+        "Something went wrong";
+
+    toast.error(message, {
+        toastId: message,
+    });
+};
 
 export const showInfo = (message) => {
     toast.info(message)
@@ -17,29 +28,10 @@ export const showWarning = (message) => {
 }
 
 // Handles validation errors returned by ASP.NET Core
-export const showValidationErrors = (error) => {
-    const data = error?.response?.data
+export const showValidationErrors = (errors) => {
+    const message = Object.values(errors).flat().join(" ");
 
-    if (data?.detail) {
-        showError(data.detail)
-        return
+    if (message) {
+        notifyError(message);
     }
-
-    const errors = data?.errors
-
-    if (errors && typeof errors === 'object') {
-        const messages = Object.values(errors).flat()
-
-        if (messages.length > 0) {
-            messages.forEach((message) => showError(message))
-            return
-        }
-    }
-
-    showError(
-        data?.title ||
-        data?.message ||
-        error?.message ||
-        'Something went wrong. Please try again.'
-    )
-}
+};

@@ -1,4 +1,4 @@
-import "../components/Pagination.css";
+import "./Pagination.css";
 
 const ALIGNMENTS = ["start", "center", "end"];
 const SIZES = ["sm", "md"];
@@ -131,7 +131,6 @@ function Pagination({
                     );
                 })}
 
-                {}
                 <li
                     className="tb-pagination__item tb-pagination__item--summary"
                     aria-hidden="true"

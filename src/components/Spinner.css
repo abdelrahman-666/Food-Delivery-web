@@ -292,3 +292,15 @@
         opacity: 1;
     }
 }
+
+.tb-spinner--sm {
+    --tb-spinner-size: 120px;
+}
+
+.tb-spinner--md {
+    --tb-spinner-size: 180px;
+}
+
+.tb-spinner--lg {
+    --tb-spinner-size: 240px;
+}
