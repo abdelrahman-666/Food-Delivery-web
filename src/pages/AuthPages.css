@@ -1,0 +1,114 @@
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background-color: #ffffff;
+  border: 1px solid var(--talabat-border);
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.profile-card {
+  max-width: 560px;
+}
+
+.auth-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--talabat-text);
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  color: var(--talabat-muted);
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  background-color: var(--talabat-orange);
+  border: 1px solid var(--talabat-orange);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.auth-submit-btn:hover,
+.auth-submit-btn:active,
+.auth-submit-btn:focus-visible {
+  background-color: var(--talabat-orange-dark);
+  border-color: var(--talabat-orange-dark);
+  color: #ffffff;
+}
+
+.auth-submit-btn:disabled {
+  background-color: var(--talabat-orange);
+  border-color: var(--talabat-orange);
+  opacity: 0.65;
+}
+
+.auth-footer {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--talabat-muted);
+  font-size: 0.95rem;
+}
+
+.auth-link {
+  color: var(--talabat-orange);
+  font-weight: 600;
+}
+
+.auth-link:hover {
+  color: var(--talabat-orange-dark);
+  text-decoration: underline;
+}
+
+.profile-meta {
+  background-color: var(--talabat-background);
+  border: 1px solid var(--talabat-border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.profile-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  gap: 12px;
+}
+
+.profile-meta-row + .profile-meta-row {
+  border-top: 1px solid var(--talabat-border);
+}
+
+.profile-meta-label {
+  color: var(--talabat-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.profile-meta-value {
+  color: var(--talabat-text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+@media (max-width: 575.98px) {
+  .auth-card {
+    padding: 24px 18px;
+  }
+}
