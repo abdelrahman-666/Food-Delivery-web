@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <!-- orange blob background -->
+    <path fill="#FF5A00" d="M12 7C22 1 41 3 53 8C62 12 63 27 59 39C55 51 41 62 26 60C10 58 1 43 3 28C4 17 7 10 12 7Z"/>
+
+    <!-- fork -->
+    <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 13V24Q17 31 24 31Q31 31 31 24V13"/>
+        <path d="M24 13V31"/>
+        <path d="M24 31V53"/>
+    </g>
+
+    <!-- spoon -->
+    <ellipse cx="44" cy="22" rx="7" ry="10" fill="#fff"/>
+    <path d="M44 32V53" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</svg>

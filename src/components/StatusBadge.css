@@ -1,0 +1,77 @@
+.status-badge {
+    /* Soft background + readable text for each color variant */
+    --status-badge-warning-bg: #fff3cd;
+    --status-badge-warning-text: #664d03;
+    --status-badge-brand-bg: var(--talabat-light, #fff4ed);
+    --status-badge-brand-text: #b84200;
+    /* darker than the brand orange for contrast */
+    --status-badge-info-bg: #cff4fc;
+    --status-badge-info-text: #055160;
+    --status-badge-success-bg: #d1e7dd;
+    --status-badge-success-text: #0f5132;
+    --status-badge-danger-bg: #f8d7da;
+    --status-badge-danger-text: #842029;
+    --status-badge-neutral-bg: #e9ecef;
+    --status-badge-neutral-text: #495057;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    border-radius: 999px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Sizes */
+.status-badge--md {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8125rem;
+}
+
+.status-badge--sm {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.72rem;
+}
+
+/* Color variants */
+.status-badge--warning {
+    background: var(--status-badge-warning-bg);
+    color: var(--status-badge-warning-text);
+}
+
+.status-badge--brand {
+    background: var(--status-badge-brand-bg);
+    color: var(--status-badge-brand-text);
+}
+
+.status-badge--info {
+    background: var(--status-badge-info-bg);
+    color: var(--status-badge-info-text);
+}
+
+.status-badge--success {
+    background: var(--status-badge-success-bg);
+    color: var(--status-badge-success-text);
+}
+
+.status-badge--danger {
+    background: var(--status-badge-danger-bg);
+    color: var(--status-badge-danger-text);
+}
+
+.status-badge--neutral {
+    background: var(--status-badge-neutral-bg);
+    color: var(--status-badge-neutral-text);
+}
+
+/* Small screens: slightly tighter so badges fit in tables/cards */
+@media (max-width: 575.98px) {
+    .status-badge--md {
+        padding: 0.25rem 0.7rem;
+        font-size: 0.78rem;
+    }
+}
