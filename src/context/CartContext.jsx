@@ -98,7 +98,7 @@ export function CartProvider({ children }) {
     }
     dispatch({
       type: 'ADD',
-      restaurant: { restaurantId: rest.restaurantId, name: rest.name },
+      restaurant: { restaurantId: rest.restaurantId, name: rest.name, deliveryFee: rest.deliveryFee ?? 0 },
       item,
     })
     return true
@@ -107,7 +107,7 @@ export function CartProvider({ children }) {
   function replaceCart(rest, item) {
     dispatch({
       type: 'REPLACE',
-      restaurant: { restaurantId: rest.restaurantId, name: rest.name },
+      restaurant: { restaurantId: rest.restaurantId, name: rest.name, deliveryFee: rest.deliveryFee ?? 0 },
       item,
     })
   }
@@ -130,6 +130,7 @@ export function CartProvider({ children }) {
   const value = {
     restaurantId: cart.restaurant?.restaurantId ?? null,
     restaurantName: cart.restaurant?.name ?? '',
+    deliveryFee: cart.restaurant?.deliveryFee ?? 0,
     items: cart.items,
     subtotal,
     itemCount,
