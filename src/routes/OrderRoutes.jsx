@@ -2,6 +2,7 @@ import { Route } from "react-router-dom";
 import ProtectedRoute from "../components/ProtectedRoute";
 import CheckoutPage from "../pages/CheckoutPage";
 import MyOrdersPage from "../pages/MyOrdersPage";
+import OrderTrackingPage from "../pages/OrderTrackingPage";
 
 export const orderRoutes = [
   <Route
@@ -19,6 +20,15 @@ export const orderRoutes = [
     element={
       <ProtectedRoute allowedRoles={["Customer"]}>
         <MyOrdersPage />
+      </ProtectedRoute>
+    }
+  />,
+   <Route
+    key="order-tracking"
+    path="/orders/:id"
+    element={
+      <ProtectedRoute allowedRoles={["Customer"]}>
+        <OrderTrackingPage />
       </ProtectedRoute>
     }
   />,
