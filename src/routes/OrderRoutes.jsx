@@ -6,8 +6,8 @@ import OrderTrackingPage from "../pages/OrderTrackingPage";
 
 export const orderRoutes = [
   <Route
-    key="checkout"
-    path="/checkout"
+    key="cart"
+    path="/cart"
     element={
       <ProtectedRoute allowedRoles={["Customer"]}>
         <CheckoutPage />
@@ -16,20 +16,20 @@ export const orderRoutes = [
   />,
   <Route
     key="my-orders"
-    path="/orders"
+    path="/my-orders"
     element={
       <ProtectedRoute allowedRoles={["Customer"]}>
         <MyOrdersPage />
       </ProtectedRoute>
     }
   />,
-   <Route
+  <Route
     key="order-tracking"
     path="/orders/:id"
     element={
-      <ProtectedRoute allowedRoles={["Customer"]}>
+      <ProtectedRoute allowedRoles={["Customer", "RestaurantOwner", "Admin"]}>
         <OrderTrackingPage />
       </ProtectedRoute>
     }
   />,
-];
+]

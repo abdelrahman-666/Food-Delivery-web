@@ -68,17 +68,29 @@ function cartReducer(state, action) {
 
 export function CartProvider({ children }) {
   const { user } = useAuth()
-  const userId = user?.userId
-  const key = `talabat_cart_${userId}`
+   const userId = user?.userId
 
   const [cart, dispatch] = useReducer(cartReducer, emptyCart)
 
   // Reload the cart whenever the logged-in user changes
   useEffect(() => {
-    const saved = userId ? localStorage.getItem(key) : null
+    const key = `talabat_cart_${userId}`
+    let saved = null
+
+    if (userId) {
+      try {
+        const data = JSON.parse(localStorage.getItem(key))
+        // Only accept data that has the shape we expect
+        if (Array.isArray(data?.items)) {
+          saved = data
+        }
+      } catch {
+        // Corrupted data in localStorage: ignore it and start with an empty cart
+      }
+    }
+
     if (saved) {
-      const data = JSON.parse(saved)
-      dispatch({ type: 'LOAD', restaurant: data.restaurant, items: data.items, userId })
+      dispatch({ type: 'LOAD', restaurant: saved.restaurant ?? null, items: saved.items, userId })
     } else {
       dispatch({ type: 'LOAD', restaurant: null, items: [], userId: userId ?? null })
     }
@@ -87,6 +99,7 @@ export function CartProvider({ children }) {
   // Save the cart on every change (only after this user's cart was loaded)
   useEffect(() => {
     if (!userId || cart.loadedFor !== userId) return
+    const key = `talabat_cart_${userId}`
     localStorage.setItem(key, JSON.stringify({ restaurant: cart.restaurant, items: cart.items }))
   }, [cart, userId])
 

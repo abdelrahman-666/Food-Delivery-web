@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import axiosClient from '../api/axiosClient.js'
 import StatusBadge from '../components/StatusBadge.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
 import { notifyError } from '../utils/Toast.js'
 
 const STEPS = ['Pending', 'Preparing', 'OutForDelivery', 'Delivered']
@@ -13,29 +14,56 @@ const STEP_LABELS = {
 }
 const REFRESH_MS = 10000 // 10 seconds
 
+// Where the "Back" button goes, depending on who is viewing the order
+const BACK_LINKS = {
+  Customer: '/my-orders',
+  RestaurantOwner: '/owner/orders',
+  Admin: '/admin/orders',
+}
+
 function OrderTrackingPage() {
   const { id } = useParams()
+  const { role } = useAuth()
+  const backLink = BACK_LINKS[role] ?? '/my-orders'
+
   const [order, setOrder] = useState(null)
   const [loading, setLoading] = useState(true)
 
   // Load the order now, then again every 10 seconds
   useEffect(() => {
+    let cancelled = false // becomes true when the user leaves the page
+
     async function loadOrder() {
       try {
         const res = await axiosClient.get(`/orders/${id}`)
+        if (cancelled) return
         setOrder(res.data)
+
+        // The order is finished: no need to keep asking the server
+        if (res.data.status === 'Delivered' || res.data.status === 'Cancelled') {
+          clearInterval(timer)
+        }
       } catch (error) {
+        if (cancelled) return
+        // Not allowed (403) or not found (404): stop polling, it will never change
+        const status = error.response?.status
+        if (status === 403 || status === 404) {
+          clearInterval(timer)
+        }
         notifyError(error)
       } finally {
-        setLoading(false)
+        if (!cancelled) setLoading(false)
       }
     }
 
-    loadOrder()
     const timer = setInterval(loadOrder, REFRESH_MS)
+    loadOrder()
 
-    // Cleanup: stop the timer when the user leaves the page
-    return () => clearInterval(timer)
+    // Cleanup: stop the timer and ignore any request still in progress
+    return () => {
+      cancelled = true
+      clearInterval(timer)
+    }
   }, [id])
 
   if (loading) {
@@ -50,8 +78,8 @@ function OrderTrackingPage() {
     return (
       <div className="container py-5 text-center">
         <p className="text-muted">Order not found.</p>
-        <Link to="/orders" className="btn btn-primary">
-          Back to my orders
+        <Link to={backLink} className="btn btn-primary">
+          Back to orders
         </Link>
       </div>
     )
@@ -112,8 +140,8 @@ function OrderTrackingPage() {
         <strong>Delivery address:</strong> {order.deliveryAddress}
       </p>
 
-      <Link to="/orders" className="btn btn-outline-primary">
-        Back to my orders
+      <Link to={backLink} className="btn btn-outline-primary">
+        Back to orders
       </Link>
     </div>
   )

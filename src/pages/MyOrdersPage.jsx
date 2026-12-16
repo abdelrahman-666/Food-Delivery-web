@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import axiosClient from '../api/axiosClient.js'
 import StatusBadge from '../components/StatusBadge.jsx'
 import Pagination from '../components/Pagination.jsx'
+import ConfirmModal from '../components/ConfirmModal.jsx'
 import { notifySuccess, notifyError } from '../utils/Toast.js'
 
 const PAGE_SIZE = 10
@@ -13,35 +14,51 @@ function MyOrdersPage() {
   const [totalPages, setTotalPages] = useState(0)
   const [loading, setLoading] = useState(true)
   const [reloadCount, setReloadCount] = useState(0)
+  const [orderToCancel, setOrderToCancel] = useState(null) // id of the order waiting for confirmation
 
   // Load the orders again whenever the page number changes
   // (or after cancelling an order, which bumps reloadCount)
   useEffect(() => {
+    let cancelled = false // becomes true when the user leaves the page
+
     async function loadOrders() {
-      setLoading(true)
       try {
         const res = await axiosClient.get('/orders/my', {
           params: { page: page, pageSize: PAGE_SIZE },
         })
+        if (cancelled) return
         setOrders(res.data.items)
         setTotalPages(res.data.totalPages)
       } catch (error) {
-        notifyError(error)
+        if (!cancelled) notifyError(error)
       } finally {
-        setLoading(false)
+        if (!cancelled) setLoading(false)
       }
     }
 
     loadOrders()
+
+    // Cleanup: ignore the answer if the user already left the page
+    return () => {
+      cancelled = true
+    }
   }, [page, reloadCount])
 
-  async function handleCancel(orderId) {
-    if (!window.confirm('Are you sure you want to cancel this order?')) {
-      return
-    }
+  // Called when the user clicks a page number
+  function handlePageChange(newPage) {
+    if (newPage === page) return
+    setLoading(true)
+    setPage(newPage)
+  }
+
+  // Called when the user confirms in the modal
+  async function handleConfirmCancel() {
+    const orderId = orderToCancel
+    setOrderToCancel(null)
     try {
       await axiosClient.post(`/orders/${orderId}/cancel`)
       notifySuccess('Order cancelled')
+      setLoading(true)
       setReloadCount(reloadCount + 1)
     } catch (error) {
       notifyError(error)
@@ -100,7 +117,7 @@ function MyOrdersPage() {
                         <button
                           type="button"
                           className="btn btn-outline-danger btn-sm"
-                          onClick={() => handleCancel(o.orderId)}
+                          onClick={() => setOrderToCancel(o.orderId)}
                         >
                           Cancel
                         </button>
@@ -112,9 +129,20 @@ function MyOrdersPage() {
             </table>
           </div>
 
-          <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
+          <Pagination currentPage={page} totalPages={totalPages} onPageChange={handlePageChange} />
         </>
       )}
+
+      <ConfirmModal
+        show={orderToCancel !== null}
+        title="Cancel order"
+        message="Are you sure you want to cancel this order?"
+        confirmText="Yes, cancel"
+        cancelText="Keep order"
+        variant="danger"
+        onConfirm={handleConfirmCancel}
+        onCancel={() => setOrderToCancel(null)}
+      />
     </div>
   )
 }
