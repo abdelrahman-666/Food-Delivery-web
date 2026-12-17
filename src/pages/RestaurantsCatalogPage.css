@@ -1,0 +1,25 @@
+.catalog-filters {
+  background-color: #ffffff;
+  border: 1px solid var(--talabat-border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.catalog-filters__reset {
+  border-color: var(--talabat-border);
+  color: var(--talabat-text);
+  font-weight: 600;
+}
+
+.catalog-filters__reset:hover {
+  background-color: var(--talabat-light);
+  border-color: var(--talabat-orange);
+  color: var(--talabat-orange);
+}
+
+.catalog-summary {
+  color: var(--talabat-muted);
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+}

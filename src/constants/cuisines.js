@@ -1,0 +1,15 @@
+export const CUISINES = [
+  "Egyptian",
+  "Italian",
+  "Burgers",
+  "Pizza",
+  "Seafood",
+  "Grill",
+  "Middle Eastern",
+  "Fast Food",
+  "Asian",
+  "Desserts",
+  "French",
+  "Mexican",
+  "Indian",
+];
