@@ -58,7 +58,12 @@ function RestaurantFormPage() {
           }
         }
       } catch (error) {
-        if (!cancelled) notifyError(error);
+        if (!cancelled) {
+          notifyError(error);
+          if (isEditMode) {
+            navigate("/manage-restaurants");
+          }
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -68,7 +73,7 @@ function RestaurantFormPage() {
     return () => {
       cancelled = true;
     };
-  }, [id, isEditMode, isAdmin]);
+  }, [id, isEditMode, isAdmin, navigate]);
 
   async function handleSubmit(e) {
     e.preventDefault();

@@ -3,9 +3,21 @@ import ProtectedRoute from "../components/ProtectedRoute";
 import ManageMenuItemsPage from "../pages/ManageMenuItemsPage";
 import ManageRestaurantsPage from "../pages/ManageRestaurantsPage";
 import MenuItemFormPage from "../pages/MenuItemFormPage";
+import RestaurantDetailsPage from "../pages/RestaurantDetailsPage";
 import RestaurantFormPage from "../pages/RestaurantFormPage";
+import RestaurantsCatalogPage from "../pages/RestaurantsCatalogPage";
 
 export const restaurantRoutes = [
+  <Route
+    key="restaurants-catalog"
+    path="/restaurants"
+    element={<RestaurantsCatalogPage />}
+  />,
+  <Route
+    key="restaurant-details"
+    path="/restaurants/:id"
+    element={<RestaurantDetailsPage />}
+  />,
   <Route
     key="manage-restaurants"
     path="/manage-restaurants"

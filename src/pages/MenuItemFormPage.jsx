@@ -192,6 +192,7 @@ function MenuItemFormPage() {
 
           <div className="mb-3">
             <img
+              key={previewSrc}
               src={previewSrc}
               alt="Menu item preview"
               className="menu-form-preview"
