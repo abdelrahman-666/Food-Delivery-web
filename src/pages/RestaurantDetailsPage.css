@@ -1,0 +1,38 @@
+.restaurant-hero {
+  background-color: #ffffff;
+  border: 1px solid var(--talabat-border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.restaurant-hero__cuisine {
+  display: inline-block;
+  background-color: var(--talabat-light);
+  color: var(--talabat-orange);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.restaurant-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--talabat-muted);
+  font-size: 0.95rem;
+  margin-top: 10px;
+}
+
+.restaurant-hero__star {
+  color: #f59f00;
+  font-weight: 700;
+}
+
+.restaurant-reviews-slot {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--talabat-border);
+}
