@@ -1,0 +1,38 @@
+.management-card {
+  background-color: #ffffff;
+  border: 1px solid var(--talabat-border);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.management-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1050;
+}
+
+.menu-form-preview {
+  width: 100%;
+  max-width: 320px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--talabat-border);
+  background-color: var(--talabat-light);
+  display: block;
+}
+
+.talabat-btn-primary {
+  background-color: var(--talabat-orange);
+  border-color: var(--talabat-orange);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.talabat-btn-primary:hover,
+.talabat-btn-primary:focus {
+  background-color: var(--talabat-orange-dark);
+  border-color: var(--talabat-orange-dark);
+  color: #ffffff;
+}
