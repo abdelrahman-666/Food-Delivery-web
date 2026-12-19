@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import axiosClient from '../api/axiosClient'
+import { notifyError } from '../utils/Toast'
+import Spinner from '../components/Spinner'
 import { useAuth } from '../context/AuthContext'
 
 function formatEGP(value) {
@@ -11,37 +13,46 @@ function formatEGP(value) {
 }
 
 function RevenueSummaryPage() {
-    const { role } = useAuth()
-
     const [stats, setStats] = useState(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
+    const { role } = useAuth()
 
     useEffect(() => {
+        let cancelled = false
+
         const fetchRevenueStats = async () => {
             try {
                 const response = await axiosClient.get('/admin/stats/revenue')
-                setStats(response.data)
+
+                if (!cancelled) {
+                    setStats(response.data)
+                }
             } catch (err) {
-                setError(
-                    err.response?.data?.message ||
-                    'Unable to load revenue statistics. Please try again.'
-                )
+                if (!cancelled) {
+                    setError(
+                        err.response?.data?.detail ||
+                        err.response?.data?.title ||
+                        'Unable to load revenue statistics.'
+                    )
+                    notifyError(err)
+                }
             } finally {
-                setLoading(false)
+                if (!cancelled) {
+                    setLoading(false)
+                }
             }
         }
 
         fetchRevenueStats()
+
+        return () => {
+            cancelled = true
+        }
     }, [])
 
     if (loading) {
-        return (
-            <div className="container py-5 text-center">
-                <div className="spinner-border text-warning" role="status" />
-                <p className="mt-3 text-muted">Loading revenue statistics...</p>
-            </div>
-        )
+        return <Spinner message="Loading revenue statistics..." />
     }
 
     if (error) {
@@ -51,6 +62,8 @@ function RevenueSummaryPage() {
             </div>
         )
     }
+
+    if (!stats) return null
 
     const totalOrders = stats.ordersByStatus.reduce(
         (total, item) => total + item.count,
@@ -63,7 +76,7 @@ function RevenueSummaryPage() {
     return (
         <div className="container py-5">
             <div className="mb-4">
-                <h2 className="fw-bold">Revenue Overview</h2>
+                <h1 className="page-title">Orders &amp; Revenue Summary</h1>
                 <p className="text-muted">
                     Track revenue and order statistics across your restaurants.
                 </p>
