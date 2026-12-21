@@ -1,6 +1,5 @@
 import "./Spinner.css";
 
-const SIZES = { sm: 120, md: 180, lg: 240 };
 const DEFAULT_MESSAGE = "Preparing something delicious...";
 
 function Spinner({
@@ -9,7 +8,6 @@ function Spinner({
     fullscreen = false,
     className = "",
 }) {
-    const width = typeof size === "number" ? size : SIZES[size] || SIZES.md;
     const classes = [
         "tb-spinner",
         `tb-spinner--${size}`,
