@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import axiosClient from "../api/axiosClient";
 import EmptyState from "../components/EmptyState";
 import Pagination from "../components/Pagination";
@@ -11,9 +12,13 @@ import "./RestaurantsCatalogPage.css";
 const PAGE_SIZE = 9;
 
 function RestaurantsCatalogPage() {
-  const [searchInput, setSearchInput] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [cuisine, setCuisine] = useState("");
+  const [searchParams] = useSearchParams();
+  const [searchInput, setSearchInput] = useState(() => searchParams.get("search") ?? "");
+  const [debouncedSearch, setDebouncedSearch] = useState(() => searchInput.trim());
+  const [cuisine, setCuisine] = useState(() => {
+    const requested = searchParams.get("cuisine");
+    return CUISINES.includes(requested) ? requested : "";
+  });
   const [maxDeliveryFee, setMaxDeliveryFee] = useState("");
   const [minRating, setMinRating] = useState("");
   const [page, setPage] = useState(1);
