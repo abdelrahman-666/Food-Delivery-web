@@ -14,6 +14,13 @@ function ProfilePage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
 
+  const [passwordForm, setPasswordForm] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmNewPassword: '',
+  })
+  const [changingPassword, setChangingPassword] = useState(false)
+
   useEffect(() => {
     let cancelled = false
 
@@ -65,6 +72,59 @@ function ProfilePage() {
       notifyError(err)
     } finally {
       setSaving(false)
+    }
+  }
+
+  const handlePasswordChange = (e) => {
+    const { name, value } = e.target
+    setPasswordForm((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const handlePasswordSubmit = async (e) => {
+    e.preventDefault()
+
+    if (!passwordForm.currentPassword) {
+      notifyError('Current password is required.')
+      return
+    }
+
+    if (!passwordForm.newPassword.trim() || passwordForm.newPassword.length < 8) {
+      notifyError('New password must be at least 8 characters.')
+      return
+    }
+
+    if (passwordForm.newPassword.length > 100) {
+      notifyError('New password must be at most 100 characters.')
+      return
+    }
+
+    if (passwordForm.newPassword !== passwordForm.confirmNewPassword) {
+      notifyError('New passwords do not match.')
+      return
+    }
+
+    if (passwordForm.newPassword === passwordForm.currentPassword) {
+      notifyError('New password must be different from your current password.')
+      return
+    }
+
+    setChangingPassword(true)
+    try {
+      const { data } = await axiosClient.put('/users/me/password', {
+        currentPassword: passwordForm.currentPassword,
+        newPassword: passwordForm.newPassword,
+      })
+
+      setPasswordForm({
+        currentPassword: '',
+        newPassword: '',
+        confirmNewPassword: '',
+      })
+      notifySuccess(data?.message || 'Password updated successfully!')
+    } catch (err) {
+      notifyError(err)
+    } finally {
+      setChangingPassword(false)
     }
   }
 
@@ -138,6 +198,76 @@ function ProfilePage() {
             disabled={saving}
           >
             {saving ? 'Saving changes...' : 'Save Changes'}
+          </button>
+        </form>
+
+        <hr className="profile-divider" />
+
+        <h2 className="profile-section-title">Change Password</h2>
+        <p className="profile-section-subtitle">
+          Enter your current password to set a new one.
+        </p>
+
+        <form onSubmit={handlePasswordSubmit} noValidate>
+          <div className="mb-3">
+            <label htmlFor="profile-currentPassword" className="form-label fw-semibold">
+              Current Password
+            </label>
+            <input
+              id="profile-currentPassword"
+              name="currentPassword"
+              type="password"
+              className="form-control"
+              placeholder="Enter current password"
+              value={passwordForm.currentPassword}
+              onChange={handlePasswordChange}
+              autoComplete="current-password"
+              required
+            />
+          </div>
+
+          <div className="mb-3">
+            <label htmlFor="profile-newPassword" className="form-label fw-semibold">
+              New Password
+            </label>
+            <input
+              id="profile-newPassword"
+              name="newPassword"
+              type="password"
+              className="form-control"
+              placeholder="At least 8 characters"
+              value={passwordForm.newPassword}
+              onChange={handlePasswordChange}
+              autoComplete="new-password"
+              maxLength={100}
+              required
+            />
+          </div>
+
+          <div className="mb-4">
+            <label htmlFor="profile-confirmNewPassword" className="form-label fw-semibold">
+              Confirm New Password
+            </label>
+            <input
+              id="profile-confirmNewPassword"
+              name="confirmNewPassword"
+              type="password"
+              className="form-control"
+              placeholder="Re-enter your new password"
+              value={passwordForm.confirmNewPassword}
+              onChange={handlePasswordChange}
+              autoComplete="new-password"
+              maxLength={100}
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="btn auth-submit-btn"
+            disabled={changingPassword}
+          >
+            {changingPassword ? 'Updating password...' : 'Update Password'}
           </button>
         </form>
       </section>

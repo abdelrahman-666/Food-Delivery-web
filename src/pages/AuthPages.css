@@ -107,6 +107,25 @@
   word-break: break-word;
 }
 
+.profile-divider {
+  border: 0;
+  border-top: 1px solid var(--talabat-border);
+  margin: 28px 0 24px;
+}
+
+.profile-section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--talabat-text);
+  margin-bottom: 4px;
+}
+
+.profile-section-subtitle {
+  color: var(--talabat-muted);
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+
 @media (max-width: 575.98px) {
   .auth-card {
     padding: 24px 18px;
