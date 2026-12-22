@@ -1,0 +1,87 @@
+.review-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.review-form__rating {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    padding: 16px 8px;
+    background-color: var(--talabat-light);
+    border-radius: 16px;
+}
+
+.review-form__error {
+    margin: -8px 0 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background-color: #fdecec;
+    color: #a61e1e;
+    font-size: 0.9rem;
+}
+
+.review-form__label {
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.review-form__label span {
+    font-weight: 400;
+    color: var(--talabat-muted);
+}
+
+.review-form__textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 12px 14px;
+    border: 1px solid var(--talabat-border);
+    border-radius: 12px;
+    resize: vertical;
+}
+
+.review-form__textarea:focus {
+    border-color: var(--talabat-orange);
+    outline: 3px solid rgba(255, 90, 0, 0.18);
+}
+
+.review-form__textarea:disabled {
+    background-color: var(--talabat-background);
+}
+
+.review-form__hint {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 6px 0 20px;
+    font-size: 0.8rem;
+    color: var(--talabat-muted);
+}
+
+.review-form__count--near {
+    color: #a61e1e;
+    font-weight: 700;
+}
+
+.review-form__submit {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: var(--talabat-orange);
+    --bs-btn-border-color: var(--talabat-orange);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--talabat-orange-dark);
+    --bs-btn-hover-border-color: var(--talabat-orange-dark);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--talabat-orange-dark);
+    --bs-btn-active-border-color: var(--talabat-orange-dark);
+    --bs-btn-disabled-color: #ffffff;
+    --bs-btn-disabled-bg: var(--talabat-orange);
+    --bs-btn-disabled-border-color: var(--talabat-orange);
+    --bs-btn-padding-y: 0.75rem;
+    --bs-btn-border-radius: 12px;
+    font-weight: 700;
+}
+
+.review-form__submit:focus-visible {
+    outline: 2px solid var(--talabat-orange);
+    outline-offset: 2px;
+}

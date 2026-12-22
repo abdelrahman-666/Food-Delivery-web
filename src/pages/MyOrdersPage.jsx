@@ -4,6 +4,7 @@ import axiosClient from '../api/axiosClient.js'
 import StatusBadge from '../components/StatusBadge.jsx'
 import Pagination from '../components/Pagination.jsx'
 import ConfirmModal from '../components/ConfirmModal.jsx'
+import ReviewDialog from '../components/ReviewDialog.jsx'
 import { notifySuccess, notifyError } from '../utils/Toast.js'
 
 const PAGE_SIZE = 10
@@ -15,6 +16,7 @@ function MyOrdersPage() {
   const [loading, setLoading] = useState(true)
   const [reloadCount, setReloadCount] = useState(0)
   const [orderToCancel, setOrderToCancel] = useState(null) // id of the order waiting for confirmation
+  const [orderToReview, setOrderToReview] = useState(null) // the order being reviewed
 
   // Load the orders again whenever the page number changes
   // (or after cancelling an order, which bumps reloadCount)
@@ -63,6 +65,15 @@ function MyOrdersPage() {
     } catch (error) {
       notifyError(error)
     }
+  }
+
+  // Hide the Rate button right away, then reload the orders from the server
+  function handleReviewSubmitted(orderId) {
+    setOrders((current) =>
+      current.map((o) => (o.orderId === orderId ? { ...o, hasReview: true } : o)),
+    )
+    setOrderToReview((current) => (current?.orderId === orderId ? null : current))
+    setReloadCount((count) => count + 1)
   }
 
   return (
@@ -122,6 +133,18 @@ function MyOrdersPage() {
                           Cancel
                         </button>
                       )}
+
+                      {o.status === 'Delivered' && !o.hasReview && (
+                        <button
+                          type="button"
+                          className="btn btn-sm order-rate-button"
+                          aria-haspopup="dialog"
+                          onClick={() => setOrderToReview(o)}
+                        >
+                          <span aria-hidden="true">★ </span>
+                          Rate
+                        </button>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -131,6 +154,16 @@ function MyOrdersPage() {
 
           <Pagination currentPage={page} totalPages={totalPages} onPageChange={handlePageChange} />
         </>
+      )}
+
+      {orderToReview && (
+        <ReviewDialog
+          key={orderToReview.orderId}
+          orderId={orderToReview.orderId}
+          restaurantName={orderToReview.restaurantName}
+          onClose={() => setOrderToReview(null)}
+          onSubmitted={handleReviewSubmitted}
+        />
       )}
 
       <ConfirmModal

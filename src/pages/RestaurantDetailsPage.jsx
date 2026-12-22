@@ -4,6 +4,7 @@ import axiosClient from "../api/axiosClient";
 import ConfirmModal from "../components/ConfirmModal";
 import EmptyState from "../components/EmptyState";
 import MenuItemCard from "../components/MenuItemCard";
+import ReviewsList from "../components/ReviewsList";
 import Spinner from "../components/Spinner";
 import StatusBadge from "../components/StatusBadge";
 import { useCart } from "../context/CartContext";
@@ -184,8 +185,10 @@ function RestaurantDetailsPage() {
 
       <section className="restaurant-reviews-slot" aria-label="Customer reviews">
         <h2 className="section-title">Reviews</h2>
-        {/* Member 4 plug-in slot: <ReviewsList restaurantId={Number(id)} /> */}
-        <p className="text-muted mb-0">Customer reviews will appear here.</p>
+        <ReviewsList
+          restaurantId={Number(id)}
+          averageRating={restaurant.averageRating}
+        />
       </section>
 
       <ConfirmModal

@@ -1,0 +1,75 @@
+.star-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.star-rating__icon {
+    width: 18px;
+    height: 18px;
+    fill: #e9ecef;
+    stroke: #ced4da;
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+}
+
+.star-rating__icon--filled {
+    fill: #ffb400;
+    stroke: #f59f00;
+}
+
+.star-rating__value {
+    margin-left: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--talabat-text);
+}
+
+.star-rating--input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.star-rating__choices {
+    display: flex;
+    gap: 4px;
+}
+
+.star-rating__choice {
+    display: flex;
+    padding: 5px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.star-rating__choice .star-rating__icon {
+    width: 40px;
+    height: 40px;
+    transition: transform 0.15s ease, fill 0.15s ease;
+}
+
+.star-rating__choice:hover .star-rating__icon {
+    transform: scale(1.15);
+}
+
+.star-rating__choice:has(input:focus-visible) {
+    outline: 2px solid var(--talabat-orange);
+}
+
+.star-rating__choice:has(input:disabled) {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.star-rating__word {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--talabat-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .star-rating__choice .star-rating__icon {
+        transition: none;
+    }
+}

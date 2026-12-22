@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import axiosClient from '../api/axiosClient'
 import Spinner from '../components/Spinner'
+import StarRating from '../components/StarRating'
 import StatusBadge from '../components/StatusBadge'
 import { useAuth } from '../context/AuthContext'
 import { formatDate, formatEGP } from '../utils/format'
@@ -49,9 +50,65 @@ function Pending({ request }) {
     )
 }
 
+// There is no endpoint for reviews across restaurants, so take the newest few
+// from each reviewed restaurant and keep the latest three overall
+function LatestReviews({ restaurants, to }) {
+    const ids = restaurants.filter((r) => r.reviewCount > 0).map((r) => r.restaurantId).join()
+    const [state, setState] = useState({ items: null, failed: false })
+    const [attempt, setAttempt] = useState(0)
+
+    useEffect(() => {
+        let cancelled = false
+        Promise.all(
+            (ids ? ids.split(',') : []).map((id) => axiosClient.get(`/restaurants/${id}/reviews?page=1&pageSize=3`)),
+        )
+            .then((responses) => {
+                if (cancelled) return
+                const items = responses
+                    .flatMap((res) => res.data.items)
+                    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                    .slice(0, 3)
+                setState({ items, failed: false })
+            })
+            .catch((error) => {
+                if (cancelled) return
+                setState({ items: null, failed: true })
+                notifyError(error)
+            })
+        return () => {
+            cancelled = true
+        }
+    }, [ids, attempt])
+
+    const retry = () => {
+        setState({ items: null, failed: false })
+        setAttempt((n) => n + 1)
+    }
+
+    if (!state.items) return <Pending request={{ failed: state.failed, retry }} />
+    if (state.items.length === 0) return <p className="text-muted mb-0">No reviews yet.</p>
+
+    const names = new Map(restaurants.map((r) => [r.restaurantId, r.name]))
+
+    return (
+        <div className="row g-3">
+            {state.items.map((review) => (
+                <article className="col-md-4" key={review.reviewId}>
+                    <StarRating rating={review.rating} readOnly />
+                    <p className="my-2 text-break">{review.comment || 'No written comment.'}</p>
+                    <div className="dash-label">
+                        {review.customerName} on <Link to={to}>{names.get(review.restaurantId)}</Link>, {formatDate(review.createdAt)}
+                    </div>
+                </article>
+            ))}
+        </div>
+    )
+}
+
 function AdminDashboardPage() {
     const { role, user } = useAuth()
     const isAdmin = role === 'Admin'
+    const reviewsPath = isAdmin ? '/admin/reviews' : '/owner/reviews'
     const stats = useApi('/admin/stats/revenue')
     const orders = useApi('/admin/orders?page=1&pageSize=5')
     const restaurants = useApi('/restaurants/manage?pageSize=50')
@@ -195,6 +252,18 @@ function AdminDashboardPage() {
                             </table>
                         </div>
                     </>
+                )}
+            </section>
+
+            <section className="dash-panel mt-3">
+                <div className="d-flex justify-content-between align-items-start gap-2">
+                    <h2 className="section-title">Latest reviews</h2>
+                    <Link to={reviewsPath}>View all</Link>
+                </div>
+                {!restaurants.data ? (
+                    <Pending request={restaurants} />
+                ) : (
+                    <LatestReviews restaurants={list} to={reviewsPath} />
                 )}
             </section>
         </main>

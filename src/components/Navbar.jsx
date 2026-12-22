@@ -63,16 +63,18 @@ function Navbar() {
 
                     <ul className="navbar-nav mx-auto talabat-main-links">
 
-                        <li className="nav-item">
-                            <NavLink
-                                to="/"
-                                end
-                                className={navLinkClass}
-                                onClick={closeNavbar}
-                            >
-                                Home
-                            </NavLink>
-                        </li>
+                        {role !== 'Admin' && role !== 'RestaurantOwner' && (
+                            <li className="nav-item">
+                                <NavLink
+                                    to="/"
+                                    end
+                                    className={navLinkClass}
+                                    onClick={closeNavbar}
+                                >
+                                    Home
+                                </NavLink>
+                            </li>
+                        )}
 
                         {/* Guest and Customer */}
                         {(!isAuthenticated || role === 'Customer') && (
@@ -154,6 +156,16 @@ function Navbar() {
                                         Revenue
                                     </NavLink>
                                 </li>
+
+                                <li className="nav-item">
+                                    <NavLink
+                                        to="/owner/reviews"
+                                        className={navLinkClass}
+                                        onClick={closeNavbar}
+                                    >
+                                        Reviews
+                                    </NavLink>
+                                </li>
                             </>
                         )}
 
@@ -207,6 +219,16 @@ function Navbar() {
                                         onClick={closeNavbar}
                                     >
                                         Revenue
+                                    </NavLink>
+                                </li>
+
+                                <li className="nav-item">
+                                    <NavLink
+                                        to="/admin/reviews"
+                                        className={navLinkClass}
+                                        onClick={closeNavbar}
+                                    >
+                                        Reviews
                                     </NavLink>
                                 </li>
                             </>

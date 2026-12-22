@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import axiosClient from '../api/axiosClient'
+import ConfirmModal from '../components/ConfirmModal'
 import EmptyState from '../components/EmptyState'
 import OrderDetailsModal from '../components/OrderDetailsModal'
 import Pagination from '../components/Pagination'
@@ -32,6 +33,7 @@ function IncomingOrdersPage() {
     const [reload, setReload] = useState(0)
     const [updatingId, setUpdatingId] = useState(null)
     const [viewId, setViewId] = useState(null)
+    const [cancelId, setCancelId] = useState(null)
     const closeDetails = useCallback(() => setViewId(null), [])
     const { status, restaurantId, page } = filters
     const key = `${status}|${restaurantId}|${page}`
@@ -89,6 +91,21 @@ function IncomingOrdersPage() {
         try {
             await axiosClient.patch(`/orders/${order.orderId}/status`, { status: next })
             notifySuccess(`Order #${order.orderId} updated to ${next}`)
+        } catch (error) {
+            notifyError(error)
+        } finally {
+            setUpdatingId(null)
+            setReload((n) => n + 1)
+        }
+    }
+
+    async function cancelOrder() {
+        const id = cancelId
+        setCancelId(null)
+        setUpdatingId(id)
+        try {
+            await axiosClient.patch(`/orders/${id}/status`, { status: 'Cancelled' })
+            notifySuccess(`Order #${id} cancelled`)
         } catch (error) {
             notifyError(error)
         } finally {
@@ -199,6 +216,16 @@ function IncomingOrdersPage() {
                                                         {NEXT[o.status][1]}
                                                     </button>
                                                 )}
+                                                {NEXT[o.status] && (
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-sm btn-outline-danger"
+                                                        disabled={updatingId !== null}
+                                                        onClick={() => setCancelId(o.orderId)}
+                                                    >
+                                                        Cancel
+                                                    </button>
+                                                )}
                                             </div>
                                         </td>
                                     </tr>
@@ -216,6 +243,17 @@ function IncomingOrdersPage() {
                     onPageChange={(p) => setFilters((f) => ({ ...f, page: p }))}
                 />
             )}
+
+            <ConfirmModal
+                show={cancelId !== null}
+                title="Cancel order"
+                message={`Cancel order #${cancelId}? This cannot be undone.`}
+                confirmText="Cancel order"
+                cancelText="Keep order"
+                variant="danger"
+                onConfirm={cancelOrder}
+                onCancel={() => setCancelId(null)}
+            />
 
             {viewId !== null && <OrderDetailsModal orderId={viewId} onClose={closeDetails} />}
         </main>

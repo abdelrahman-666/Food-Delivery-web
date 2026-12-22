@@ -43,7 +43,8 @@ export function AuthProvider({ children }) {
     })
   }, [])
 
-  const logout = useCallback(() => {
+  // Logging out goes to the home page; an expired session goes to login
+  const logout = useCallback((redirectTo = '/') => {
     const stored = readStoredUser()
     if (stored?.userId) {
       localStorage.removeItem(`talabat_cart_${stored.userId}`)
@@ -51,15 +52,24 @@ export function AuthProvider({ children }) {
 
     localStorage.removeItem(TOKEN_KEY)
     localStorage.removeItem(USER_KEY)
+
+    // A fresh load of the home page, so a protected page cannot
+    // redirect to login first
+    if (redirectTo === '/') {
+      window.location.replace('/')
+      return
+    }
+
     setToken(null)
     setUser(null)
-    navigate('/login')
+    navigate(redirectTo)
   }, [navigate])
 
   // Handle expired/invalid tokens signaled by axiosClient
   useEffect(() => {
-    window.addEventListener('talabat:unauthorized', logout)
-    return () => window.removeEventListener('talabat:unauthorized', logout)
+    const handleExpired = () => logout('/login')
+    window.addEventListener('talabat:unauthorized', handleExpired)
+    return () => window.removeEventListener('talabat:unauthorized', handleExpired)
   }, [logout])
 
   const value = {
