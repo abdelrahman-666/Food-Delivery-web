@@ -5,6 +5,7 @@ import { authRoutes } from "./AuthRoutes";
 import { restaurantRoutes } from "./RestaurantRoutes";
 import { orderRoutes } from "./OrderRoutes";
 import { adminRoutes } from "./AdminRoutes";
+import { adminOperationsRoutes } from "./AdminOperationsRoutes";
 
 function AppRoutes() {
     return (
@@ -15,6 +16,7 @@ function AppRoutes() {
             {restaurantRoutes}
             {orderRoutes}
             {adminRoutes}
+            {adminOperationsRoutes}
         </Routes>
     );
 }
