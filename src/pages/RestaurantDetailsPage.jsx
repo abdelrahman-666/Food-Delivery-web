@@ -1,21 +1,26 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import axiosClient from "../api/axiosClient";
+import ConfirmModal from "../components/ConfirmModal";
 import EmptyState from "../components/EmptyState";
 import MenuItemCard from "../components/MenuItemCard";
 import Spinner from "../components/Spinner";
 import StatusBadge from "../components/StatusBadge";
-import { notifyError } from "../utils/Toast";
+import { useCart } from "../context/CartContext";
+import { notifyError, notifySuccess } from "../utils/Toast";
 import "./RestaurantDetailsPage.css";
 
 function RestaurantDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { addItem, replaceCart } = useCart();
 
   const [restaurant, setRestaurant] = useState(null);
   const [menuItems, setMenuItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  // The item waiting for the user's answer when the cart has another restaurant
+  const [pendingItem, setPendingItem] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -87,6 +92,36 @@ function RestaurantDetailsPage() {
     );
   }
 
+  // The restaurant info that CartContext stores with the cart
+  const cartRestaurant = {
+    restaurantId: Number(id),
+    name: restaurant.name,
+    deliveryFee: Number(restaurant.deliveryFee),
+  };
+
+  // Only the fields the cart needs
+  function toCartItem(item) {
+    return { menuItemId: item.menuItemId, title: item.title, price: Number(item.price) };
+  }
+
+  // Called by the "Add to cart" button of MenuItemCard
+  function handleAdd(item) {
+    const added = addItem(cartRestaurant, toCartItem(item));
+    if (added) {
+      notifySuccess(`${item.title} added to cart`);
+    } else {
+      // The cart already has items from another restaurant: ask the user
+      setPendingItem(item);
+    }
+  }
+
+  // The user agreed to empty the old cart and start a new one
+  function handleReplaceCart() {
+    replaceCart(cartRestaurant, toCartItem(pendingItem));
+    notifySuccess(`${pendingItem.title} added to a new cart`);
+    setPendingItem(null);
+  }
+
   const ratingLabel =
     restaurant.reviewCount > 0
       ? `${Number(restaurant.averageRating).toFixed(1)} (${restaurant.reviewCount} review${restaurant.reviewCount === 1 ? "" : "s"})`
@@ -140,7 +175,7 @@ function RestaurantDetailsPage() {
           <div className="row g-4">
             {menuItems.map((item) => (
               <div key={item.menuItemId} className="col-sm-6 col-lg-4">
-                <MenuItemCard item={item} />
+                <MenuItemCard item={item} onAdd={handleAdd} />
               </div>
             ))}
           </div>
@@ -152,6 +187,17 @@ function RestaurantDetailsPage() {
         {/* Member 4 plug-in slot: <ReviewsList restaurantId={Number(id)} /> */}
         <p className="text-muted mb-0">Customer reviews will appear here.</p>
       </section>
+
+      <ConfirmModal
+        show={pendingItem !== null}
+        title="Start a new cart?"
+        message="Your cart has items from another restaurant. Do you want to empty it and add this item instead?"
+        confirmText="Yes, start new cart"
+        cancelText="Keep my cart"
+        variant="danger"
+        onConfirm={handleReplaceCart}
+        onCancel={() => setPendingItem(null)}
+      />
     </main>
   );
 }
