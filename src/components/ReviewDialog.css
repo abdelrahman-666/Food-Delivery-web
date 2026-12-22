@@ -1,0 +1,56 @@
+.review-dialog {
+    width: min(480px, calc(100% - 24px));
+    max-height: calc(100% - 24px);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(33, 37, 41, 0.25);
+}
+
+.review-dialog::backdrop {
+    background-color: rgba(33, 37, 41, 0.55);
+}
+
+body:has(.review-dialog[open]) {
+    overflow: hidden;
+}
+
+.review-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 24px 16px;
+}
+
+.review-dialog__title {
+    margin: 0 0 4px;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.review-dialog__subtitle {
+    margin: 0;
+    color: var(--talabat-muted);
+    overflow-wrap: anywhere;
+}
+
+.review-dialog__body {
+    padding: 0 24px 24px;
+}
+
+.order-rate-button {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: var(--talabat-orange);
+    --bs-btn-border-color: var(--talabat-orange);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--talabat-orange-dark);
+    --bs-btn-hover-border-color: var(--talabat-orange-dark);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--talabat-orange-dark);
+    --bs-btn-active-border-color: var(--talabat-orange-dark);
+    font-weight: 700;
+    white-space: nowrap;
+}

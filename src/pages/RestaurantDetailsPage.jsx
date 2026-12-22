@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import axiosClient from "../api/axiosClient";
 import EmptyState from "../components/EmptyState";
 import MenuItemCard from "../components/MenuItemCard";
+import ReviewsList from "../components/ReviewsList";
 import Spinner from "../components/Spinner";
 import StatusBadge from "../components/StatusBadge";
 import { notifyError } from "../utils/Toast";
@@ -149,8 +150,10 @@ function RestaurantDetailsPage() {
 
       <section className="restaurant-reviews-slot" aria-label="Customer reviews">
         <h2 className="section-title">Reviews</h2>
-        {/* Member 4 plug-in slot: <ReviewsList restaurantId={Number(id)} /> */}
-        <p className="text-muted mb-0">Customer reviews will appear here.</p>
+        <ReviewsList
+          restaurantId={Number(id)}
+          averageRating={restaurant.averageRating}
+        />
       </section>
     </main>
   );
