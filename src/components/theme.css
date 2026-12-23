@@ -1,0 +1,241 @@
+/* Theme toggle (sits on the orange navbar) */
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    margin-inline: auto 8px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
+@media (min-width: 992px) {
+    .theme-toggle {
+        order: 1;
+        margin-inline: 12px 0;
+    }
+}
+
+/* Dark tokens: warm layered neutrals that sit well beside the brand orange */
+:root[data-bs-theme='dark'] {
+    --tb-surface: #221c18;
+    --tb-raised: #2c241f;
+    --talabat-background: #171310;
+    --talabat-text: #f3ede9;
+    --talabat-muted: #b5a9a1;
+    --talabat-border: #43372f;
+    --talabat-light: #3a2316;
+
+    --bs-body-bg: var(--talabat-background);
+    --bs-body-bg-rgb: 23, 19, 16;
+    --bs-body-color: var(--talabat-text);
+    --bs-body-color-rgb: 243, 237, 233;
+    --bs-secondary-color: var(--talabat-muted);
+    --bs-secondary-bg: var(--tb-raised);
+    --bs-tertiary-bg: var(--tb-raised);
+    --bs-border-color: var(--talabat-border);
+    --bs-light-rgb: 44, 36, 31;
+    --bs-link-color-rgb: 255, 138, 76;
+    --bs-link-hover-color-rgb: 255, 166, 117;
+    --toastify-color-dark: #2c241f;
+}
+
+/* Bootstrap components */
+[data-bs-theme='dark'] :is(.card, .modal-content, .dropdown-menu, .list-group, .accordion) {
+    --bs-card-bg: var(--tb-surface);
+    --bs-modal-bg: var(--tb-surface);
+    --bs-dropdown-bg: var(--tb-raised);
+    --bs-list-group-bg: var(--tb-surface);
+    --bs-accordion-bg: var(--tb-surface);
+}
+
+[data-bs-theme='dark'] .table {
+    --bs-table-bg: var(--tb-surface);
+}
+
+[data-bs-theme='dark'] .table-light {
+    --bs-table-bg: var(--tb-raised);
+    --bs-table-color: var(--talabat-text);
+    --bs-table-border-color: var(--talabat-border);
+}
+
+[data-bs-theme='dark'] :is(.form-control, .form-select, .input-group-text) {
+    background-color: var(--tb-raised);
+}
+
+[data-bs-theme='dark'] :is(.form-control, .form-select):disabled {
+    opacity: 0.6;
+}
+
+[data-bs-theme='dark'] :is(.form-control, .form-select):focus {
+    border-color: var(--talabat-orange);
+    box-shadow: 0 0 0 0.25rem rgba(255, 90, 0, 0.3);
+}
+
+[data-bs-theme='dark'] .btn-outline-secondary {
+    --bs-btn-color: #d5cbc4;
+    --bs-btn-border-color: #75665c;
+    --bs-btn-disabled-color: #8d8179;
+}
+
+/* Navbar */
+[data-bs-theme='dark'] .profile-logout {
+    color: #ff7b86;
+}
+
+[data-bs-theme='dark'] .profile-logout:hover {
+    background-color: #43202a !important;
+    color: #ff9aa2 !important;
+}
+
+/* Home */
+[data-bs-theme='dark'] .hm {
+    --cream: var(--talabat-background);
+    color: var(--talabat-text);
+}
+
+[data-bs-theme='dark'] .hp {
+    background: var(--tb-surface);
+}
+
+[data-bs-theme='dark'] :is(.hp-dock a, .hp-flow a) {
+    color: var(--talabat-text);
+}
+
+[data-bs-theme='dark'] .hp-dock a>span {
+    background: var(--tb-raised);
+    border-color: var(--talabat-border);
+}
+
+[data-bs-theme='dark'] .hp-dock a:is(:hover, :focus-visible)>span {
+    background: var(--talabat-orange);
+}
+
+[data-bs-theme='dark'] .hp-tilt__text {
+    color: var(--talabat-text);
+}
+
+[data-bs-theme='dark'] :is(.hp-flow, .hp-flow li) {
+    border-color: var(--talabat-border);
+}
+
+[data-bs-theme='dark'] :is(.hm-plate .hm-photo, .hp-how__art) {
+    border-color: var(--tb-raised);
+}
+
+[data-bs-theme='dark'] .hm-photo--empty {
+    background: var(--tb-raised);
+}
+
+[data-bs-theme='dark'] .hm-btn--dark {
+    background: #5a3450;
+}
+
+[data-bs-theme='dark'] :is(.hp-head > a, .hp-more) {
+    color: #ff8a4c;
+}
+
+[data-bs-theme='dark'] .hp-footer {
+    background: #24141f;
+    color: #fff6e9;
+}
+
+/* Reviews center */
+[data-bs-theme='dark'] .rc {
+    --rc-ink: var(--talabat-text);
+    --rc-block: #3d2a20;
+}
+
+/* Pagination */
+[data-bs-theme='dark'] [class*='pagination'] {
+    --tb-pg-text: #e8dfd9;
+    --tb-pg-muted: #a89c94;
+    --tb-pg-border: var(--talabat-border);
+    --tb-pg-surface: var(--tb-surface);
+    --tb-pg-hover-bg: var(--tb-raised);
+    --tb-pg-disabled-bg: #1c1714;
+}
+
+/* Status badges */
+[data-bs-theme='dark'] [class*='status-badge'] {
+    --status-badge-warning-bg: #3d3010;
+    --status-badge-warning-text: #ffda6a;
+    --status-badge-brand-text: #ffa06b;
+    --status-badge-info-bg: #0d353f;
+    --status-badge-info-text: #7edcf0;
+    --status-badge-success-bg: #12351f;
+    --status-badge-success-text: #80d9a5;
+    --status-badge-danger-bg: #43191f;
+    --status-badge-danger-text: #ffa0a9;
+    --status-badge-neutral-bg: #3a332e;
+    --status-badge-neutral-text: #d5cbc4;
+}
+
+/* Reviews, ratings, loading */
+[data-bs-theme='dark'] .review-skeleton {
+    background-color: #3a302a;
+}
+
+[data-bs-theme='dark'] .review-form__error {
+    background-color: #43191f;
+    color: #ffa0a9;
+}
+
+[data-bs-theme='dark'] .review-form__count--near {
+    color: #ffa0a9;
+}
+
+[data-bs-theme='dark'] .star-rating__icon {
+    fill: #3a302a;
+    stroke: #75665c;
+}
+
+/* keep filled stars filled */
+[data-bs-theme='dark'] [class*='star'][class*='--filled'] {
+    fill: #ffb400;
+    stroke: #f59f00;
+}
+
+[data-bs-theme='dark'] .tb-spinner--fullscreen {
+    background: rgba(23, 19, 16, 0.95);
+}
+
+[data-bs-theme='dark'] .tb-spinner__shadow {
+    fill: #000;
+    opacity: 0.35;
+}
+
+[data-bs-theme='dark'] .tb-spinner__plate-base {
+    fill: #4a3f38;
+}
+
+[data-bs-theme='dark'] .tb-spinner__plate-rim {
+    fill: #d8d0ca;
+    stroke: #8d8179;
+}
+
+[data-bs-theme='dark'] .tb-spinner__plate-well {
+    fill: #bfb5ae;
+}
+
+/* Generated SVG placeholders only; real food photos are untouched */
+[data-bs-theme='dark'] img[src^='data:image/svg+xml'] {
+    filter: brightness(0.5);
+}
+
+[data-bs-theme='dark'] .menu-item-card__add-btn:disabled {
+    background-color: #4a3f38;
+    color: #c9beb6;
+}

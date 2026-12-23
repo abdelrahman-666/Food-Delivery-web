@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import axiosClient from '../api/axiosClient'
-import logo from '../assets/Logo.png'
+import { useLogo } from '../utils/useLogo'
 import Spinner from '../components/Spinner'
 import { CUISINES } from '../constants/cuisines'
 import { useAuth } from '../context/AuthContext'
@@ -178,6 +178,7 @@ const level = (e) => {
 }
 
 function HomePage() {
+    const logo = useLogo()
     const { isAuthenticated, role } = useAuth()
     const { status, all, dishes: photos } = useRestaurants()
     const past = useOrderAgain(isAuthenticated && role === 'Customer')

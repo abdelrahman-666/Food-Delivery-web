@@ -209,7 +209,7 @@
 
 /* Middle of the page */
 .hp {
-    background: #fff;
+    background: var(--tb-surface);
     padding-top: 12px;
 }
 
@@ -379,7 +379,7 @@
     align-items: flex-start;
     padding: 14px;
     border-radius: 16px;
-    background: #fff;
+    background: var(--tb-surface);
     color: var(--plum);
 }
 

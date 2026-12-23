@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import logo from '../assets/Logo.png'
+import { useLogo } from '../utils/useLogo'
+import ThemeToggle from './ThemeToggle'
 import './Navbar.css'
 
 const UserIcon = () => (
@@ -19,6 +20,7 @@ const ChevronIcon = () => (
 )
 
 function Navbar() {
+    const logo = useLogo()
     const { user, role, isAuthenticated, logout } = useAuth()
 
     const firstName = user?.fullName?.split(' ')[0] || 'Account'
@@ -44,6 +46,9 @@ function Navbar() {
                 <Link className="navbar-brand" to="/" onClick={closeNavbar}>
                     <img src={logo} alt="Talabat" className="talabat-logo" />
                 </Link>
+
+                {/* Outside the collapse so it stays visible on mobile */}
+                <ThemeToggle />
 
                 {/* Mobile menu button */}
                 <button

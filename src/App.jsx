@@ -1,9 +1,12 @@
 import './App.css'
+import { useTheme } from './context/ThemeContext'
 import Navbar from './components/Navbar'
 import AppRoutes from './routes/AppRoutes'
 import { ToastContainer } from 'react-toastify'
 
 function App() {
+  const { theme } = useTheme()
+
   return (
     <div className="app">
       <Navbar />
@@ -17,7 +20,7 @@ function App() {
         closeOnClick
         pauseOnHover
         draggable
-        theme="light"
+        theme={theme}
       />
     </div>
   )

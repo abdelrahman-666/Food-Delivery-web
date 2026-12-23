@@ -1,7 +1,7 @@
 .restaurant-card {
   border: 1px solid var(--talabat-border);
   border-radius: 14px;
-  background-color: #ffffff;
+  background-color: var(--tb-surface);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
   height: 100%;
   display: flex;
@@ -27,7 +27,7 @@
 
 .restaurant-card__rating {
   font-weight: 700;
-  color: #212529;
+  color: var(--talabat-text);
   font-size: 0.92rem;
 }
 

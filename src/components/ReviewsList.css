@@ -37,7 +37,7 @@
 .review-card {
     min-width: 0;
     padding: 20px;
-    background-color: #ffffff;
+    background-color: var(--tb-surface);
     border: 1px solid var(--talabat-border);
     border-radius: 16px;
 }
@@ -114,7 +114,7 @@
     align-items: center;
     padding: 36px 20px;
     text-align: center;
-    background-color: #ffffff;
+    background-color: var(--tb-surface);
     border: 1px solid var(--talabat-border);
     border-radius: 16px;
 }

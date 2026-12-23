@@ -1,12 +1,13 @@
 :root {
   font-family: Arial, Helvetica, sans-serif;
-  color: #212529;
-  background-color: #f8f9fa;
+  color: var(--talabat-text);
+  background-color: var(--talabat-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  --tb-surface: #ffffff;
   --talabat-orange: #ff5a00;
   --talabat-orange-dark: #e64f00;
   --talabat-light: #fff4ed;

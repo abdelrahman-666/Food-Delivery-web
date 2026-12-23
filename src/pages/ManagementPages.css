@@ -1,5 +1,5 @@
 .management-card {
-  background-color: #ffffff;
+  background-color: var(--tb-surface);
   border: 1px solid var(--talabat-border);
   border-radius: 14px;
   padding: 24px;

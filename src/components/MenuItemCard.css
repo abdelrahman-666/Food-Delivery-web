@@ -1,7 +1,7 @@
 .menu-item-card {
   border: 1px solid var(--talabat-border);
   border-radius: 14px;
-  background-color: #ffffff;
+  background-color: var(--tb-surface);
   overflow: hidden;
   display: flex;
   flex-direction: column;
