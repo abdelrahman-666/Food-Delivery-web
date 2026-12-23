@@ -88,14 +88,15 @@ src/
 ├── api/
 ├── assets/
 ├── components/
+├── constants/
 ├── context/
-├── hooks/
 ├── pages/
 ├── routes/
 ├── utils/
 ├── App.jsx
 ├── App.css
 ├── index.css
+├── theme.css
 └── main.jsx
 ```
 
